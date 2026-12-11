@@ -1,10 +1,10 @@
 {
-  "name": "Truth or Dare - Bottle Spin",
+  "name": "Truth or Dare",
   "short_name": "Truth or Dare",
   "description": "A truth or dare game with a spinning bottle",
   "lang": "en",
   "dir": "ltr",
-  "start_url": "./",
+  "start_url": "./?v=17",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
@@ -17,5 +17,6 @@
       "type": "image/svg+xml",
       "purpose": "any"
     }
-  ]
+  ],
+  "id": "./"
 }
