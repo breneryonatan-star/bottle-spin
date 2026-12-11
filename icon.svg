@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#101326"/><circle cx="256" cy="256" r="190" fill="#252b4e" stroke="#6de3ed" stroke-width="12"/><rect x="220" y="125" width="72" height="65" rx="15" fill="#6de3ed"/><rect x="190" y="178" width="132" height="220" rx="44" fill="#f5f7ff" stroke="#ff5b9b" stroke-width="10"/><rect x="218" y="245" width="76" height="66" rx="16" fill="#ff5b9b"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#101326"/>
+  <path d="M218 72h76v82l30 42c17 24 26 52 26 82v154c0 25-20 45-45 45H207c-25 0-45-20-45-45V278c0-30 9-58 26-82l30-42z" fill="#238b61" stroke="#b8f1d4" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M218 72h76v49h-76z" fill="#d8b45b"/>
+  <path d="M218 154h76l30 42H188z" fill="#2da875"/>
+  <path d="M190 278h132v88H190z" rx="8" fill="#d8b45b"/>
+  <path d="M206 293h100v58H206z" fill="#f3d98c"/>
+  <path d="M245 210h22v48h-22z" fill="#b8f1d4" opacity=".8"/>
+</svg>
