@@ -1,21 +1,82 @@
 <!doctype html>
 <html lang="he" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101326"><meta name="description" content="משחק אמת או חובה עם בקבוק מסתובב">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
-<title>אמת או חובה</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101326">
+<meta name="description" content="בקבוק מסתובב — מסובבים ורואים מי הבא בתור">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<title>בקבוק מסתובב</title>
 <style>
-:root{color-scheme:dark;--bg:#101326;--panel:#1b2040;--pink:#ff5b9b;--cyan:#6de3ed;--white:#f7f7ff}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#30315b 0,#101326 62%);color:var(--white);font-family:system-ui,-apple-system,Arial,sans-serif;display:flex;justify-content:center;align-items:center;padding:22px}.app{width:min(100%,520px);text-align:center}.tag{color:var(--cyan);font-size:13px;font-weight:700;letter-spacing:1px}h1{font-size:clamp(34px,9vw,48px);margin:7px 0 4px}.sub{color:#bfc3df;margin:0 0 20px}.stage{background:linear-gradient(145deg,#24294d,#171b36);border:1px solid #44496e;border-radius:28px;padding:24px 18px 22px;box-shadow:0 22px 65px #0007}.bottle-wrap{height:210px;display:grid;place-items:center;position:relative}.bottle{font-size:116px;display:inline-block;transform:rotate(0deg);filter:drop-shadow(0 10px 12px #0008);transition:transform 3.2s cubic-bezier(.12,.72,.08,1)}.bottle.spin{transform:rotate(var(--turn))}.pointer{position:absolute;top:2px;color:var(--pink);font-size:26px}.controls{display:flex;gap:10px;justify-content:center;margin:14px 0}.btn{border:0;border-radius:15px;padding:13px 20px;font:700 16px inherit;cursor:pointer;color:#101326;background:var(--cyan);min-width:120px}.btn.secondary{background:#393f68;color:white}.btn:disabled{opacity:.55}.result{min-height:92px;margin-top:12px;padding:16px;border-radius:18px;background:#11152d;border:1px solid #393f68}.result small{display:block;color:var(--cyan);font-weight:700;margin-bottom:7px}.result strong{font-size:20px;line-height:1.45}.hint{color:#aeb3d2;font-size:12px;margin:17px 0 0}.footer{margin-top:16px;color:#8188ad;font-size:12px}.hidden{display:none}
+:root{color-scheme:dark;--bg:#101326;--gold:#e8bd62;--white:#f8f6ef}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 50% 12%,#29345d 0%,#171d39 48%,#0d1020 100%);color:var(--white);font-family:system-ui,-apple-system,Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:22px}
+.app{width:min(100%,480px);text-align:center}
+h1{font-size:clamp(30px,8vw,42px);font-weight:800;margin:0 0 8px;letter-spacing:-.5px}
+.stage{position:relative;margin:26px auto 22px;width:min(82vw,340px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,#303d69 0%,#202b50 52%,#151d39 76%,#11172d 100%);border:2px solid rgba(232,189,98,.5);box-shadow:0 0 0 9px rgba(232,189,98,.055),0 22px 65px #0008,inset 0 0 35px #080d20}
+.pointer{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:2;color:var(--gold);font-size:34px;line-height:1;text-shadow:0 3px 12px #0009}
+.bottle-wrap{width:100%;height:100%;display:grid;place-items:center}
+.bottle{width:190px;height:190px;display:block;transform:rotate(0deg);transition:transform 4.2s cubic-bezier(.12,.75,.12,1);filter:drop-shadow(0 13px 12px #0008)}
+button{border:1px solid #f1d58e;border-radius:16px;padding:15px 28px;background:linear-gradient(180deg,#f1d58e,#d5a744);color:#201a10;font:800 18px system-ui,-apple-system,Arial,sans-serif;box-shadow:0 7px 22px #0005;cursor:pointer;min-width:220px}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.65;cursor:default}
+.status{font-size:23px;font-weight:750;min-height:36px;margin:18px 0 8px}
+.hint{color:#c3c9df;font-size:14px;line-height:1.6;margin:0}
+@media(max-height:700px){.stage{width:min(68vw,290px);margin:16px auto}.bottle{width:165px;height:165px}.status{margin-top:12px}}
 </style>
 </head>
-<body><main class="app"><div class="tag">המשחק מתחיל כאן</div><h1>אמת או חובה</h1><p class="sub">מסובבים את הבקבוק ומגלים מי בתור!</p><section class="stage"><div class="bottle-wrap"><div class="pointer">▼</div><div id="bottle" class="bottle" aria-label="בקבוק">🍾</div></div><div class="controls"><button id="spin" class="btn">סובב בקבוק</button><button id="reset" class="btn secondary">איפוס</button></div><div class="result" aria-live="polite"><small id="kind">מוכנים?</small><strong id="prompt">לחצו על סובב בקבוק כדי להתחיל</strong></div><div class="controls"><button id="truth" class="btn secondary">אמת</button><button id="dare" class="btn secondary">חובה</button></div></section><p class="hint">שחקו בכיף, כבדו גבולות — תמיד מותר לדלג על שאלה או משימה.</p><div class="footer">אפשר להתקין ממסך הדפדפן ולהמשיך לשחק גם בלי אינטרנט.</div></main>
+<body>
+<main class="app">
+<h1>🍾 בקבוק מסתובב</h1>
+<section class="stage" aria-label="משטח סיבוב הבקבוק">
+<div class="pointer" aria-hidden="true">▼</div>
+<div class="bottle-wrap">
+<svg id="bottle" class="bottle" viewBox="0 0 200 200" role="img" aria-label="בקבוק ירוק">
+<defs>
+<linearGradient id="glass" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#145c43"/><stop offset=".28" stop-color="#35a875"/><stop offset=".55" stop-color="#176747"/><stop offset=".82" stop-color="#0e4938"/><stop offset="1" stop-color="#082f28"/></linearGradient>
+<linearGradient id="shine" x1="0" x2="1"><stop offset="0" stop-color="#b8f5d2" stop-opacity=".0"/><stop offset=".45" stop-color="#b8f5d2" stop-opacity=".55"/><stop offset="1" stop-color="#b8f5d2" stop-opacity="0"/></linearGradient>
+</defs>
+<g>
+<rect x="83" y="13" width="34" height="22" rx="5" fill="#c69a48" stroke="#f0d18a" stroke-width="2"/>
+<path d="M79 34 L121 34 L121 51 Q121 59 133 68 Q146 79 146 99 L146 155 Q146 176 125 181 L75 181 Q54 176 54 155 L54 99 Q54 79 67 68 Q79 59 79 51 Z" fill="url(#glass)" stroke="#78c69a" stroke-width="2.5"/>
+<path d="M73 73 Q63 86 63 105 L63 151 Q63 166 75 171" fill="none" stroke="url(#shine)" stroke-width="10" stroke-linecap="round"/>
+<rect x="62" y="101" width="76" height="39" rx="6" fill="#e5c276" stroke="#f6e2aa" stroke-width="2"/>
+<text x="100" y="117" fill="#23352b" text-anchor="middle" font-size="10" font-weight="800" letter-spacing="1">TRUTH</text>
+<text x="100" y="131" fill="#23352b" text-anchor="middle" font-size="10" font-weight="800" letter-spacing="1">&amp; DARE</text>
+</g>
+</svg>
+</div>
+</section>
+<div class="status" id="status" aria-live="polite">מי יהיה הבא בתור?</div>
+<button id="spin" type="button">🍾 סובב את הבקבוק</button>
+<p class="hint" style="margin-top:17px">הבקבוק יבחר כיוון אקראי בכל סיבוב</p>
+</main>
 <script>
-const truths=['מה הדבר הכי מצחיק שקרה לך בבית הספר?','איזה כישרון היית רוצה ללמוד?','מה הדבר הכי ספונטני שעשית?','איזה סרט או סדרה תמיד משפרים לך את מצב הרוח?','מה חלום קטן שהיית רוצה להגשים השנה?','מה המאכל שהיית יכול לאכול כל יום?','איזו המצאה היית רוצה ליצור?','מה הדבר הכי נחמד שמישהו עשה בשבילך?'];
-const dares=['דברו במשך סיבוב אחד במבטא מצחיק.','עשו פרצוף מצחיק למשך 10 שניות.','המציאו שם ותנועת ריקוד של 5 שניות.','נסו לומר את האלף־בית מהסוף להתחלה.','תנו מחמאה כנה למישהו בקבוצה.','זמזמו שיר וגרמו לאחרים לנחש.','ספרו סיפור קצר שמכיל שלוש מילים שהקבוצה בוחרת.','עשו חיקוי של דמות מצוירת — בלי לגלות מי.'];
-const bottle=document.getElementById('bottle'),spin=document.getElementById('spin'),kind=document.getElementById('kind'),prompt=document.getElementById('prompt');let busy=false,turn=0;
-function pick(type){const arr=type==='אמת'?truths:dares;kind.textContent=type;prompt.textContent=arr[Math.floor(Math.random()*arr.length)];}
-function start(){if(busy)return;busy=true;spin.disabled=true;kind.textContent='הבקבוק מסתובב…';prompt.textContent='מי ייבחר הפעם?';turn+=1440+Math.floor(Math.random()*720);bottle.style.setProperty('--turn',turn+'deg');bottle.classList.remove('spin');void bottle.offsetWidth;bottle.classList.add('spin');setTimeout(()=>{busy=false;spin.disabled=false;const type=Math.random()<.5?'אמת':'חובה';pick(type)},3300)}
-spin.addEventListener('click',start);document.getElementById('truth').addEventListener('click',()=>pick('אמת'));document.getElementById('dare').addEventListener('click',()=>pick('חובה'));document.getElementById('reset').addEventListener('click',()=>{busy=false;spin.disabled=false;turn=0;bottle.classList.remove('spin');bottle.style.transform='rotate(0deg)';kind.textContent='מוכנים?';prompt.textContent='לחצו על סובב בקבוק כדי להתחיל'});
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script></body></html>
+const bottle=document.getElementById('bottle');
+const button=document.getElementById('spin');
+const status=document.getElementById('status');
+let spinning=false;
+let angle=0;
+function spin(){
+ if(spinning)return;
+ spinning=true;
+ button.disabled=true;
+ status.textContent='הבקבוק מסתובב…';
+ const extra=1800+Math.random()*1800+Math.random()*360;
+ angle+=extra;
+ bottle.style.transform='rotate('+angle+'deg)';
+ window.setTimeout(()=>{
+  spinning=false;
+  button.disabled=false;
+  status.textContent='🎯 זה התור שלך! מי הבא?';
+  button.textContent='🔄 סיבוב נוסף';
+ },4250);
+}
+button.addEventListener('click',spin);
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
