@@ -65,7 +65,8 @@ button:disabled{opacity:.65;cursor:default}
 <p class="hint" style="margin-top:17px">הבקבוק יבחר כיוון אקראי בכל סיבוב</p>
 </main>
 <script>
-const intro=document.getElementById('intro');\nwindow.setTimeout(()=>intro?.classList.add('done'),1450);\nconst bottle=document.getElementById('bottle');
+const intro=document.getElementById('intro');\nwindow.setTimeout(()=>intro?.classList.add('done'),1450);
+window.addEventListener('pageshow',()=>window.setTimeout(()=>intro?.classList.add('done'),1800),{once:true});\nconst bottle=document.getElementById('bottle');
 const button=document.getElementById('spin');
 const status=document.getElementById('status');
 let spinning=false;
