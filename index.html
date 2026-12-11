@@ -24,9 +24,16 @@ button:disabled{opacity:.65;cursor:default}
 .status{font-size:23px;font-weight:750;min-height:36px;margin:18px 0 8px}
 .hint{color:#c3c9df;font-size:14px;line-height:1.6;margin:0}
 @media(max-height:700px){.stage{width:min(68vw,290px);margin:16px auto}.bottle{width:165px;height:165px}.status{margin-top:12px}}
+
+/* App opening logo animation */
+.intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,#29345d 0%,#171d39 55%,#0d1020 100%);opacity:1;visibility:visible;transition:opacity .45s ease,visibility .45s ease}
+.intro img{width:min(46vw,210px);height:auto;filter:drop-shadow(0 18px 24px #0008);animation:introBottle 1.15s cubic-bezier(.2,.8,.2,1) both}
+.intro.done{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes introBottle{0%{opacity:0;transform:translateY(22px) rotate(-24deg) scale(.72)}55%{opacity:1;transform:translateY(-5px) rotate(9deg) scale(1.06)}100%{opacity:1;transform:translateY(0) rotate(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.intro img{animation:none}.intro{transition:none}}
 </style>
 </head>
-<body>
+<body>\n<div class="intro" id="intro" aria-label="בקבוק מסתובב"><img src="./icon.svg" alt="לוגו בקבוק מסתובב"></div>
 <main class="app">
 <h1>🍾 בקבוק מסתובב</h1>
 <section class="stage" aria-label="משטח סיבוב הבקבוק">
@@ -58,7 +65,7 @@ button:disabled{opacity:.65;cursor:default}
 <p class="hint" style="margin-top:17px">הבקבוק יבחר כיוון אקראי בכל סיבוב</p>
 </main>
 <script>
-const bottle=document.getElementById('bottle');
+const intro=document.getElementById('intro');\nwindow.setTimeout(()=>intro?.classList.add('done'),1450);\nconst bottle=document.getElementById('bottle');
 const button=document.getElementById('spin');
 const status=document.getElementById('status');
 let spinning=false;
