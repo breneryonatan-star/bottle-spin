@@ -1,9 +1,9 @@
 {
-  "name": "אמת או חובה - בקבוק מסתובב",
-  "short_name": "אמת או חובה",
-  "description": "משחק אמת או חובה עם בקבוק מסתובב",
-  "lang": "he",
-  "dir": "rtl",
+  "name": "Bottle Spin - Truth or Dare",
+  "short_name": "Bottle Spin",
+  "description": "A truth or dare game with a spinning bottle",
+  "lang": "en",
+  "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -12,7 +12,7 @@
   "theme_color": "#101326",
   "icons": [
     {
-      "src": "icon.svg?v=14-green",
+      "src": "icon.svg?v=15-green",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
